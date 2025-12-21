@@ -5,6 +5,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Gtk, Adw
 
+
 class MainWindow(Gtk.ApplicationWindow):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -48,6 +49,7 @@ class MainWindow(Gtk.ApplicationWindow):
             self.rh.set_show_start_title_buttons(False)
             self.b.set_visible(True)
 
+
 class Main(Adw.Application):
     def __init__(self, **kwargs):
         super().__init__(**kwargs, application_id="com.example.LeafletDemo")
@@ -57,9 +59,11 @@ class Main(Adw.Application):
         self.win = MainWindow(application=app)
         self.win.present()
 
+
 def main(version):
     app = Main()
     return app.run(sys.argv)
+
 
 if __name__ == "__main__":
     sys.exit(main(None))
